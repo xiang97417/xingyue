@@ -9,6 +9,7 @@ import 'pages/calendar_page.dart';
 import 'pages/bill_page.dart';
 import 'pages/nest_page.dart';
 import 'pages/chat_page.dart';
+import 'pages/game_page.dart';
 
 late Isar isar;
 late FlutterLocalNotificationsPlugin notificationPlugin;
@@ -162,7 +163,7 @@ class _HomePageState extends State<HomePage> {
     BillPage(),
     NestPage(),
     ChatPage(),
-    Center(child: Text("遊戲頁（待開發）")),
+    GamePage(),
   ];
 
   @override
