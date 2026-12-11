@@ -1,0 +1,32 @@
+# Flutter/Dart
+.DS_Store
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+pubspec.lock
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub/
+.dart_tool/
+
+# Android
+android/.gradle
+android/captures/
+android/gradlew
+android/gradlew.bat
+android/local.properties
+android/app/.cxx/
+
+# iOS
+ios/Runner.xcworkspace
+ios/Runner.xcodeproj
+ios/Pods/
+ios/.symlinks/
+ios/Runner.xcarchive/
+
+# 本機環境
+*.log
