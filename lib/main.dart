@@ -5,6 +5,7 @@ import 'package:isar/isar.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'models/app_record.dart';
+import 'pages/calendar_page.dart';
 
 late Isar isar;
 late FlutterLocalNotificationsPlugin notificationPlugin;
@@ -143,20 +144,44 @@ class _PairPageState extends State<PairPage> {
   }
 }
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  int selectedIndex = 0;
+
+  final List<Widget> pageList = const [
+    CalendarPage(),
+    Center(child: Text("帳本頁（待開發）")),
+    Center(child: Text("小窩頁（待開發）")),
+    Center(child: Text("聊天頁（待開發）")),
+    Center(child: Text("遊戲頁（待開發）")),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("情侶小窩")),
-      body: const Center(child: Text("後續加上各功能頁面")),
-      bottomNavigationBar: BottomNavigationBar(items: const [
-        BottomNavigationBarItem(icon: Icon(Icons.calendar_today), label: "日曆"),
-        BottomNavigationBarItem(icon: Icon(Icons.account_balance), label: "帳本"),
-        BottomNavigationBarItem(icon: Icon(Icons.home), label: "小窩"),
-        BottomNavigationBarItem(icon: Icon(Icons.chat), label: "聊天"),
-        BottomNavigationBarItem(icon: Icon(Icons.games), label: "遊戲"),
+      body: pageList[selectedIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: selectedIndex,
+        onTap: (idx) => setState(() => selectedIndex = idx),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.calendar_today), label: "日曆"),
+          BottomNavigationBarItem(icon: Icon(Icons.account_balance), label: "帳本"),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "小窩"),
+          BottomNavigationBarItem(icon: Icon(Icons.chat), label: "聊天"),
+          BottomNavigationBarItem(icon: Icon(Icons.games), label: "遊戲"),
+        ],
+      ),
+    );
+  }
+}
+
       ]),
     );
   }
